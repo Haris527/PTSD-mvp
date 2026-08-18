@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg
+python-dotenv
+pytest
+pwdlib[argon2]
+email-validator
+PyJWT
