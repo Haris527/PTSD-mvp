@@ -19,6 +19,10 @@ class SessionService {
     return _storageService.getAccessToken();
   }
 
+  Future<String?> getFirstName() async {
+    return _storageService.getFirstName();
+  }
+
   Future<void> logout() async {
     await _storageService.clearAuthData();
   }

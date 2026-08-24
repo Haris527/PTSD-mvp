@@ -1,3 +1,5 @@
+import hashlib
+import secrets
 from datetime import datetime, timedelta, timezone
 
 import jwt
@@ -46,3 +48,18 @@ def create_access_token(
         JWT_SECRET_KEY,
         algorithm=JWT_ALGORITHM,
     )
+
+
+def generate_reset_code() -> str:
+    return f"{secrets.randbelow(1000000):06d}"
+
+
+def hash_reset_code(code: str) -> str:
+    return hashlib.sha256(code.encode()).hexdigest()
+
+
+def verify_reset_code(
+    code: str,
+    hashed_code: str,
+) -> bool:
+    return hash_reset_code(code) == hashed_code

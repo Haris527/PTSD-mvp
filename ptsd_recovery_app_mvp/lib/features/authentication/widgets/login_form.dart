@@ -46,37 +46,49 @@ class _LoginFormState extends State<LoginForm> {
       password: passwordController.text,
     );
 
-    final response = await _authController.login(request);
+    try {
+      final response = await _authController.login(request);
 
-    if (!mounted) {
-      return;
-    }
+      if (!mounted) {
+        return;
+      }
 
-    if (response == null) {
+      switch (response.role) {
+        case UserRole.patient:
+          context.go(AppRoutes.patient);
+          break;
+
+        case UserRole.admin:
+          context.go(AppRoutes.admin);
+          break;
+
+        case UserRole.therapist:
+          context.go(AppRoutes.therapist);
+          break;
+
+        case UserRole.attendant:
+          context.go(AppRoutes.attendant);
+          break;
+      }
+    } catch (e) {
+      if (!mounted) {
+        return;
+      }
+
+      String message =
+          "Something went wrong. Please check your connection and try again.";
+
+      final error = e.toString();
+
+      if (error.contains("Invalid email or password")) {
+        message = "Invalid email or password";
+      } else if (error.contains("inactive")) {
+        message = "Your account is inactive. Please contact support.";
+      }
+
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Invalid email or password"),
-        ),
+        SnackBar(content: Text(message)),
       );
-      return;
-    }
-
-    switch (response.role) {
-      case UserRole.patient:
-        context.go(AppRoutes.patient);
-        break;
-
-      case UserRole.admin:
-        context.go(AppRoutes.admin);
-        break;
-
-      case UserRole.therapist:
-        context.go(AppRoutes.therapist);
-        break;
-
-      case UserRole.attendant:
-        context.go(AppRoutes.attendant);
-        break;
     }
   }
 
@@ -147,6 +159,15 @@ class _LoginFormState extends State<LoginForm> {
           PrimaryButton(
             text: "Login",
             onPressed: _login,
+          ),
+
+          const SizedBox(height: 12),
+
+          TextButton(
+            onPressed: () {
+              context.push(AppRoutes.joinAttendant);
+            },
+            child: const Text("Have an invite code? Join as Attendant"),
           ),
         ],
       ),

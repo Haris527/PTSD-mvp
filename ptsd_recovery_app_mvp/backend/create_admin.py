@@ -10,6 +10,8 @@ def create_admin():
     db = SessionLocal()
 
     try:
+        first_name = input("Admin first name: ").strip()
+        last_name = input("Admin last name: ").strip()
         email = input("Admin email: ").strip().lower()
         password = getpass("Admin password: ")
 
@@ -24,6 +26,8 @@ def create_admin():
             return
 
         admin = User(
+            first_name=first_name,
+            last_name=last_name,
             email=email,
             password_hash=hash_password(password),
             role=UserRole.ADMIN,

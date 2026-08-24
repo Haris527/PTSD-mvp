@@ -14,6 +14,17 @@ class AppTheme {
 
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primary,
+        brightness: Brightness.light,
+      ).copyWith(
+        primary: AppColors.primary,
+        onPrimary: Colors.white,
+        secondary: AppColors.secondary,
+        onSecondary: Colors.white,
+        surface: AppColors.surface,
+        onSurface: AppColors.textPrimary,
+        onSurfaceVariant: AppColors.textSecondary,
+        error: AppColors.error,
+        onError: Colors.white,
       ),
 
       appBarTheme: const AppBarTheme(
@@ -26,8 +37,22 @@ class AppTheme {
       textTheme: TextTheme(
         headlineLarge: AppTextStyles.heading1,
         headlineMedium: AppTextStyles.heading2,
+        titleLarge: AppTextStyles.heading2,
+        titleMedium: AppTextStyles.body.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
+        titleSmall: AppTextStyles.bodySmall.copyWith(
+          fontWeight: FontWeight.w600,
+          color: AppColors.textPrimary,
+        ),
         bodyLarge: AppTextStyles.body,
-        bodyMedium: AppTextStyles.bodySmall,
+        bodyMedium: AppTextStyles.body,
+        bodySmall: AppTextStyles.bodySmall,
+        labelLarge: AppTextStyles.body.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
+        labelMedium: AppTextStyles.bodySmall,
+        labelSmall: AppTextStyles.bodySmall,
       ),
 
       inputDecorationTheme: InputDecorationTheme(

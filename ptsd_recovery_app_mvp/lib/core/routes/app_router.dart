@@ -5,6 +5,8 @@ import '../../features/attendant/screens/attendant_screen.dart';
 import '../../features/authentication/screens/login_screen.dart';
 import '../../features/authentication/screens/register_screen.dart';
 import '../../features/authentication/screens/forgot_password_screen.dart';
+import '../../features/authentication/screens/reset_password_screen.dart';
+import '../../features/connections/screens/join_attendant_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/therapist/screens/therapist_screen.dart';
 
@@ -26,9 +28,17 @@ final GoRouter appRouter = GoRouter(
     final isRegisterPage = currentLocation == AppRoutes.register;
     final isForgotPasswordPage =
         currentLocation == AppRoutes.forgotPassword;
+    final isResetPasswordPage =
+        currentLocation == AppRoutes.resetPassword;
+    final isJoinAttendantPage =
+        currentLocation == AppRoutes.joinAttendant;
 
     final isPublicPage =
-        isLoginPage || isRegisterPage || isForgotPasswordPage;
+        isLoginPage ||
+        isRegisterPage ||
+        isForgotPasswordPage ||
+        isResetPasswordPage ||
+        isJoinAttendantPage;
 
     // User is not logged in.
     if (!isLoggedIn) {
@@ -168,6 +178,22 @@ return null;
     GoRoute(
       path: AppRoutes.forgotPassword,
       builder: (context, state) => const ForgotPasswordScreen(),
+    ),
+
+    GoRoute(
+      path: AppRoutes.resetPassword,
+      builder: (context, state) {
+        final email = state.extra is String
+            ? state.extra as String
+            : '';
+
+        return ResetPasswordScreen(email: email);
+      },
+    ),
+
+    GoRoute(
+      path: AppRoutes.joinAttendant,
+      builder: (context, state) => const JoinAttendantScreen(),
     ),
 
     GoRoute(
